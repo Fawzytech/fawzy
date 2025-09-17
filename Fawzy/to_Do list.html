@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="app">
+        <h1>My To-DO list</h1>
+        <input type="text" placeholder="Add a task" id="new-task">
+        <button id="add-btn">Add</button>
+        <button id="clear-btn">Clear</button>
+        <ul id="task-list"></ul>
+    </div>
+</body>
+<script>
+    const newTaskInput = document.getElementById("new-Task")
+    const addbtn = document.getElementById("add-btn")
+    const clearbtn = document.getElementById("clear-btn")
+    const taskList = document.getElementById("task-list")
+    // add tasks
+    addbtn.addEventListener("click", () => {
+            const tasktext = newTaskInput.value
+
+            const taskItem =document.createElement("li")
+            taskItem.textContent = taskItem
+
+            taskList.appendChild(taskItem)
+            newTaskInput.value =" "
+        }
+    )
+
+        // Mark Task as completed
+            taskList.addEventListener("click",(event) => {
+                    if(event.target.tagName ==="LI"){
+                        event.target.classList.toggle("completed")
+                    }
+                }
+            )
+        //Remove completed task
+        clearbtn.addEventListener("click",  () => {
+            const completed = document.querySelectorAll(".completed")
+
+            completed.forEach((task) => {
+                task.remove()
+            })
+        })
+</script>
+</html>
